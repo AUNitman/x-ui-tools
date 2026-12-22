@@ -1,0 +1,6 @@
+# локальные секреты
+env
+*.env
+.env*
+!.env.example
+!env.example
