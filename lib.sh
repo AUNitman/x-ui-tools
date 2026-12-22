@@ -1,10 +1,21 @@
 #!/bin/bash
 # lib.sh — общие функции для скриптов xui-tools
 
-CONFIG_FILE="${XUI_CONFIG:-$HOME/.config/xui/env}"
-if [[ -f "$CONFIG_FILE" ]]; then
+CONFIG_FILE="${XUI_CONFIG:-}"
+if [[ -z "$CONFIG_FILE" ]]; then
+  if [[ -f "$HOME/.config/xui/env" ]]; then
+    CONFIG_FILE="$HOME/.config/xui/env"
+  elif [[ -f "$(dirname "${BASH_SOURCE[0]}")/env" ]]; then
+    CONFIG_FILE="$(dirname "${BASH_SOURCE[0]}")/env"
+  fi
+fi
+
+if [[ -n "$CONFIG_FILE" && -f "$CONFIG_FILE" ]]; then
   # shellcheck disable=SC1090
   source "$CONFIG_FILE"
+else
+  echo "Конфиг не найден. Создайте ~/.config/xui/env или env рядом со скриптами." >&2
+  exit 1
 fi
 
 PANEL_SCHEME="${PANEL_SCHEME:-http}"
